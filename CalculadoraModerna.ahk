@@ -1088,7 +1088,7 @@ class Tema {
         comp := Integer(StrSplit(A_OSVersion, ".")[3]), m := this.material
         ; Igual que RustyFiles: si Windows no muestra transparencias, todos menos HyperGlass usan el mismo tono liso
         this.plano := m = "Sólido" || m != "HyperGlass" && this.motor = "Automático" && (this.falla || this.SinTransp() || comp < (m = "Acrílico" ? 17134 : 22000))
-        if (m = "Acrílico" && this.motor = "Automático")   ; igual que en rustyfiles: el acrílico es un gris liso, sin nada atrás
+        if (m = "Acrílico" && this.motor = "Automático")   ; en Automático el acrílico queda en un gris liso, sin nada atrás
             this.plano := true
         ; HyperGlass con el motor de Windows: el desenfoque lo pone Windows, con la placa de video. En Windows 11 22H2
         ; o más nuevo, su acrílico; antes, el de Windows 10 si este programa lo tiene. Si no, el vidrio propio
@@ -5397,7 +5397,7 @@ class App {
         AC()                                                ; siempre primero, así el botón no cambia de lugar
         S("Idioma"), q := F("Idioma de los menús y botones", "Language · Idioma"), this.Combo("aidm", cx, q + 13, 200, 36, Lengua.nombres, Lengua.lang = "en" ? 2 : 1, ObjBindMethod(this, "PonIdioma"))
         S("Apariencia")
-        q := F("Material de la ventana", Tema.material = "Sólido" ? "Tono liso, sin transparencia" : Tema.plano ? (Tema.material = "Acrílico" && Tema.motor = "Automático" && !Tema.SinTransp() ? "Gris acrílico liso, igual que en rustyfiles" : "Tono liso: tu Windows no está mostrando la transparencia") : Tema.opaco && Tema.material != "Sólido" ? "Tu versión de Windows no lo admite: se usa Sólido" : Tema.falso ? (Papel.Vivo() ? "Vidrio en vivo: se ve lo que hay detrás de la ventana" : "Dibujado por la calculadora con tu fondo de pantalla") : "Dibujado por Windows")
+        q := F("Material de la ventana", Tema.material = "Sólido" ? "Tono liso, sin transparencia" : Tema.plano ? (Tema.material = "Acrílico" && Tema.motor = "Automático" && !Tema.SinTransp() ? "Acrílico en gris liso, sin transparencia" : "Tono liso: tu Windows no está mostrando la transparencia") : Tema.opaco && Tema.material != "Sólido" ? "Tu versión de Windows no lo admite: se usa Sólido" : Tema.falso ? (Papel.Vivo() ? "Vidrio en vivo: se ve lo que hay detrás de la ventana" : "Dibujado por la calculadora con tu fondo de pantalla") : "Dibujado por Windows")
         this.Combo("amat", cx, q + 13, 200, 36, Tema.materiales, this.Ind(Tema.materiales, Tema.material), ObjBindMethod(this, "PonTema", "material", Tema.materiales))
         q := F("Color de fondo", Tema.opaco && Tema.P.oscuro ? "El de cada material, o el gris azulado del tema graphite de rustyfiles" : "Se nota en el tema oscuro y con el fondo liso")
         this.Combo("aton", cx, q + 13, 200, 36, Tema.tonos, this.Ind(Tema.tonos, Tema.tono), ObjBindMethod(this, "PonTema", "tono", Tema.tonos))
@@ -5778,7 +5778,7 @@ class LenguaEn {
         m["Propio: todos los ajustes, quieto al arrastrar"] := "Own: all settings, still while dragging"
         m["Los efectos de transparencia de Windows están apagados: se usa el propio"] := "Windows transparency effects are off: the app's own glass is used"
         m["El origen del efecto no está en Automático: se usa el propio"] := "The effect source isn't Automatic: the app's own glass is used"
-        m["Gris acrílico liso, igual que en rustyfiles"] := "Plain acrylic gray, same as rustyfiles"
+        m["Acrílico en gris liso, sin transparencia"] := "Acrylic in plain gray, no transparency"
         m["Número mal escrito"] := "Badly written number"
         m["Expresión vacía"] := "Empty expression"
         m["Sobra un paréntesis"] := "Extra parenthesis"
