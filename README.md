@@ -1,65 +1,60 @@
-<img src="img/bloc.png" width="72" alt="">
+<img src="img/calculadora.png" width="72" alt="">
 
-# Bloc BX
+# Calculadora BX
 
-Alternativa gratis al Bloc de notas de Windows, para Windows 10 y 11 de 64 bits. En español e inglés y sin publicidad.
+Alternativa gratis a la Calculadora de Windows, para Windows 10 y 11 de 64 bits. En español e inglés y sin publicidad.
 
-**[Descargar la última versión](https://github.com/EsqueletonBX/Bloc-BX/releases/latest/download/BlocBX-Instalador.exe)** | [Versiones anteriores](../../releases) | [Página](https://esqueletonbx.github.io/bloc-de-notas.html)
+**[Descargar la última versión](https://github.com/EsqueletonBX/Calculadora-BX/releases/latest/download/CalculadoraBX-Instalador.exe)** | [Versiones anteriores](../../releases) | [Página](https://esqueletonbx.github.io/calculadora.html)
 
-![Bloc BX con un texto con títulos y una tabla de gastos](img/bloc1.webp)
+![Calculadora BX en modo básico, con el historial a la derecha](img/calc1.webp)
 
-Pestañas, formato, tablas y versiones anteriores, con la rapidez de un bloc de notas.
+Quince secciones en una sola ventana: desde la cuenta rápida hasta gráficas, matrices y préstamos.
 
 ## Qué hace
 
-- **Lo que no guardaste, vuelve.** Hace una copia cada pocos segundos. Si se corta la luz, al abrirlo está todo como lo dejaste.
-- **Formato y tablas.** Títulos, negrita, listas, enlaces y tablas de verdad: el texto largo baja de renglón adentro de la celda. Se guarda como Markdown, así lo abre cualquier editor.
-- **Versiones anteriores.** Conserva las últimas 20 versiones de cada archivo, para volver atrás.
-- **Buscar y reemplazar.** Con mayúsculas, palabra completa y expresiones regulares, en una nota o en todas las pestañas a la vez.
-- **Escribir mejor.** Usa el corrector de tu Windows, que cambia solo de idioma según el texto, y puede leer el texto en voz alta.
-- **Un ícono para cada archivo.** Los txt, ini, json, csv y otros tipos se distinguen de un vistazo.
-- **Herramientas de escritura.** Un lápiz para resumir, acortar, corregir, reescribir, alargar o cambiar el tono de un texto, adentro del Bloc. Usa una IA gratis que no pide cuenta ni clave. Si no responde, resumir, acortar y corregir funcionan sin internet. Con una clave gratis de Google Gemini, que es opcional, va más rápido. Se puede apagar.
-- **Plantillas.** Empezá una nota desde una lista de compras, de tareas, un acta de reunión o un diario. También podés guardar las tuyas.
-- **Vista previa e impresión.** Mirá las hojas antes de imprimir, con zoom, y elegí papel, orientación, márgenes y si va el nombre o el número de página.
+- **Cuentas de todos los días.** Escribís la cuenta entera, con paréntesis y porcentajes, y queda en el historial.
+- **Dólar y monedas.** Oficial, blue, MEP, CCL, tarjeta y cripto, además de euro, real y otras. Las cotizaciones se traen de internet.
+- **Finanzas.** IVA, descuentos, préstamos, plazo fijo, contado o cuotas, inflación y aumentos.
+- **Para estudiar.** Científica, gráficas de hasta cuatro funciones, ecuaciones, matrices, estadística y geometría.
+- **Para programar.** Binario, octal, decimal y hexadecimal, con los bits a la vista.
+- **Conversor y fechas.** Unidades, días entre fechas, edad, números romanos y más.
 
-![Buscar y reemplazar en un archivo de código, con números de línea](img/bloc2.webp)
+![Gráficas de tres funciones en la misma pantalla](img/calc3.webp)
 
-Buscador con reemplazo y números de línea, para cuando el texto es código o configuración.
+Hasta cuatro funciones a la vez. Acercás con la rueda y arrastrás para moverte.
+
+![Cálculo de IVA en la sección Finanzas](img/calc4.webp)
+
+Cada cálculo de Finanzas tiene su formulario: completás los datos y el resultado sale solo.
 
 ## Qué podés cambiar en Ajustes
 
 Las capturas están en tema oscuro con el color celeste, pero cada uno lo deja a su gusto. Ajustes se abre con el botón de arriba a la derecha.
 
-- **Texto.** Letra y tamaño, ajuste de línea, números de línea, barra de estado, ancho de la tabulación, Tab con espacios y mantener la sangría.
-- **Escritura.** La barra de formato, el corrector ortográfico y su idioma (o automático, según el texto), la autocorrección, las herramientas de escritura, la clave opcional de Gemini y si, cuando la IA no responde, se abre Copilot o ChatGPT.
-- **Archivos.** Guardado automático, versiones anteriores, archivos recientes, si se abren en una pestaña o en una ventana nueva, y cerrar sin preguntar.
-- **Impresión.** El nombre del archivo arriba y el número de página abajo. El papel, la orientación y los márgenes, en Archivo → Configurar página.
+- **Números.** Cuántos decimales muestra el resultado, copiar cada resultado al portapapeles y actualizar las cotizaciones al entrar a Monedas.
+- **Ventana e historial.** Con qué sección arranca, el atajo Ctrl+Alt+C desde cualquier programa, iniciar con Windows, siempre visible y recordar el historial.
 - **Apariencia.** Tema oscuro, claro o el de Windows. Color de acento: el de Windows o uno de los catorce que trae. Cada programa empieza con su propio color, el mismo de su página. Material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass, con su transparencia, el color de fondo y el origen del efecto.
 - **Tamaño y letra.** El tamaño de la interfaz, la letra de los menús nítida o suave, y las animaciones.
 - **Idioma y actualizaciones.** Español o inglés, y cada cuánto busca una versión nueva.
 
 ## Cómo se instala
 
-1. Descargá `BlocBX-Instalador.exe`.
+1. Descargá `CalculadoraBX-Instalador.exe`.
 2. Abrilo y tocá **Instalar**. No pide permisos de administrador.
 
-Es liviano: usa de 3 a 18 MB de memoria, según lo que estés haciendo.
+Es liviano: usa de 7 a 20 MB de memoria, según lo que estés haciendo.
 
 Está hecho en AutoHotkey 2.0.35 y compilado a .exe: no hace falta tener AutoHotkey instalado.
 
 ## Preguntas frecuentes
 
-**¿Cómo hago para que los txt se abran con Bloc BX?**
+**¿Reemplaza a la calculadora que trae Windows?**
 
-Clic derecho en un archivo .txt, «Abrir con», «Elegir otra aplicación», Bloc BX y «Siempre». Windows pide que esa elección la hagas vos.
+Se instala al lado. La de Windows sigue estando, y podés usar la que quieras o anclar la nueva a la barra de tareas.
 
-**No veo los íconos nuevos en mis archivos**
+**¿Funciona sin internet?**
 
-Cerrá sesión en Windows y volvé a entrar. Hace falta una sola vez, porque Windows guarda los íconos viejos en memoria.
-
-**¿Necesito una cuenta o una clave para el lápiz?**
-
-No. Sin nada, usa una IA gratis que acepta un pedido cada 15 segundos más o menos. Si querés que sea más rápido, podés poner una clave gratis de Google Gemini: en el lápiz, «Más rápido con Gemini (opcional)», después «Conseguir una clave», entrás con tu cuenta de Google, tocás «Create API key», la copiás y la pegás en el Bloc. No pide tarjeta y nunca cobra sola: tiene un límite por día que se renueva solo.
+Sí. Solo necesita conexión para traer las cotizaciones y buscar versiones nuevas.
 
 **¿Necesito instalar AutoHotkey?**
 
@@ -99,7 +94,7 @@ Como cualquier otro: Configuración, Aplicaciones, Aplicaciones instaladas.
 
 ## Los otros programas
 
-- [Calculadora BX](https://github.com/EsqueletonBX/Calculadora-BX): alternativa a la Calculadora de Windows
+- [Bloc BX](https://github.com/EsqueletonBX/Bloc-BX): alternativa al Bloc de notas de Windows
 - [Grabadora BX](https://github.com/EsqueletonBX/Grabadora-BX): alternativa a la Grabadora de sonidos de Windows
 - [Ejecutar BX](https://github.com/EsqueletonBX/Ejecutar-BX): alternativa al Ejecutar de Windows
 - [Reloj BX](https://github.com/EsqueletonBX/Reloj-BX): alternativa al Reloj de Windows
