@@ -29,7 +29,7 @@ Cada cálculo de Finanzas tiene su formulario: completás los datos y el resulta
 
 ## Qué podés cambiar en Ajustes
 
-Las capturas están en tema oscuro con el color celeste, pero cada uno lo deja a su gusto. Ajustes se abre con el botón de arriba a la derecha.
+Las capturas están en tema oscuro con el color azul, pero cada uno lo deja a su gusto. Ajustes se abre con el botón de arriba a la derecha.
 
 - **Números.** Cuántos decimales muestra el resultado, copiar cada resultado al portapapeles y actualizar las cotizaciones al entrar a Monedas.
 - **Ventana e historial.** Con qué sección arranca, el atajo Ctrl+Alt+C desde cualquier programa, iniciar con Windows, siempre visible y recordar el historial.
@@ -90,7 +90,7 @@ Como cualquier otro: Configuración, Aplicaciones, Aplicaciones instaladas.
 
 ## Firma y privacidad
 
-[Code signing policy (política de firma)](https://esqueletonbx.github.io/firma.html) · [Política de privacidad](https://esqueletonbx.github.io/privacidad.html)
+[Firma digital](https://esqueletonbx.github.io/firma.html) · [Política de privacidad](https://esqueletonbx.github.io/privacidad.html)
 
 ## Los otros programas
 
