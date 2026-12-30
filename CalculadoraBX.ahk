@@ -5505,6 +5505,15 @@ class App {
         Gfx.Punto(x + (on ? 31 : 11), y + 11, on ? 7 : 6, on ? P.enAcento : P.texto2)
         this.Hit(id, x - 4, y - 6, 50, 34, fn)
     }
+    static BTexto(id, x, y, w, h, t, fn, pr := false, ic := "", si := true) {      ; botón con texto
+        P := Tema.P
+        this.Fondo(id, x, y, w, h, 6, pr ? P.acento : P.num), Gfx.Borde(x, y, w, h, 6, P.borde), c := pr ? P.enAcento : si ? P.texto : P.texto3
+        if (ic != "") {
+            an := Gfx.Mide(t, 13.5) + 24, Gfx.Icono(ic, x + (w - an) / 2, y + (h - 16) / 2, 16, c, 1.4), Gfx.Texto(t, x + (w - an) / 2 + 23, y - 1, an, h, 13.5, c, 0, pr ? "s" : "n")
+        } else
+            Gfx.Texto(t, x, y - 1, w, h, 13.5, c, 1, pr ? "s" : "n", true)
+        this.Hit(id, x, y, w, h, si ? fn : 0)
+    }
     static Desliza(id, x, y, w, v, fn) {                    ; control deslizante de 0 a 1
         P := Tema.P, v := Max(0, Min(1, v)), px := x + 7 + (w - 14) * v, enc := this.sobre == id || this.presion == id
         Gfx.Caja(x + 4, y - 2, w - 8, 4, 2, P.texto3 & 0xFFFFFF | 0x60000000), Gfx.Caja(x + 4, y - 2, Max(4, px - x - 4), 4, 2, P.acento)
