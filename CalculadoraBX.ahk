@@ -1094,10 +1094,10 @@ class Tema {
             this.plano := true
         ; HyperGlass con el motor de Windows: el desenfoque lo pone Windows, con la placa de video. En Windows 11 22H2
         ; o más nuevo, su acrílico; antes, el de Windows 10 si este programa lo tiene. Si no, el vidrio propio
-        this.win := m = "HyperGlass" && this.vidrioWin && this.motor = "Automático" && !this.SinTransp() && (comp >= 22621 || comp >= 17134 && this.HasMethod("Compo"))
+        this.win := m = "HyperGlass" && this.vidrioWin && this.motor != "Fondo de pantalla" && !this.SinTransp() && (comp >= 22621 || comp >= 17134 && this.HasMethod("Compo"))
         this.porque := !this.vidrioWin ? "" : this.win ? (comp >= 22621 ? "Acrílico de Windows 11 (compilación " comp ")" : "Acrílico de Windows 10 (compilación " comp ")")
             : this.SinTransp() ? "Los efectos de transparencia de Windows están apagados: se usa el propio"
-            : this.motor != "Automático" ? "El origen del efecto no está en Automático: se usa el propio"
+            : this.motor = "Fondo de pantalla" ? "El origen del efecto es el fondo de pantalla: se usa el propio"
             : "Esta versión de Windows (compilación " comp ") no lo tiene: se usa el propio"
         this.Arma(), d := this.P.oscuro
         this.Dwm(h, 20, d), this.Dwm(h, 33, 2)              ; barra oscura, esquinas redondeadas
@@ -1110,7 +1110,7 @@ class Tema {
         entera := false
         ; HyperGlass con el motor de Windows: el desenfoque lo pone Windows (con la placa de video). Si Windows
         ; no muestra transparencias, o es muy viejo, usa el vidrio propio
-        this.falso := m != "Sólido" && (this.motor = "Fondo de pantalla" || this.motor = "Automático" && m = "HyperGlass" && !this.win)
+        this.falso := m != "Sólido" && (this.motor = "Fondo de pantalla" || m = "HyperGlass" && !this.win)
         if (this.falso || this.plano)
             tipo := 0, m := ""
         ; En 11 22H2+ pedir Desktop Acrylic como en las otras ventanas.
@@ -3052,7 +3052,7 @@ class Rueda {
             this.Prepara()
     }
     static Puede(k) => k = "ajus" && App.vista = "ajus" && !App.pintando && !App.pop && !(App.HasOwnProp("dlg") && App.dlg) && App.avisoT = ""
-        && Tema.material != "HyperGlass" && Gfx.g && App.escUsada = Gfx.esc && App.lim.Has(k) && App.lim[k].max > 0
+        && !(Tema.material = "HyperGlass" && !Tema.win) && Gfx.g && App.escUsada = Gfx.esc && App.lim.Has(k) && App.lim[k].max > 0
     static Suelta() {
         if (t := this.tira)
             this.tira := 0, DllCall("gdiplus\GdipDeleteGraphics", "ptr", t.g), DllCall("gdiplus\GdipDisposeImage", "ptr", t.bmp), DllCall("SelectObject", "ptr", t.hdc, "ptr", t.viejo), DllCall("DeleteObject", "ptr", t.hbm), DllCall("DeleteDC", "ptr", t.hdc)
@@ -3101,7 +3101,7 @@ class Rueda {
             return false
         Critical
         t := this.tira, L := App.lim[k], e := Gfx.esc, sc := Round(App.scr[k] * e)
-        x := Ceil((L.x + 12) * e), y := Round(L.y * e), w := Round((L.x + L.w) * e) - x, h := Round((L.y + L.h) * e) - y
+        x := Ceil((L.x + 12) * e), y := Floor(L.y * e), w := Round((L.x + L.w) * e) - x, h := Round((L.y + L.h) * e) - y
         DllCall("gdiplus\GdipFlush", "ptr", Gfx.g, "int", 1)
         DllCall("BitBlt", "ptr", Gfx.hdc, "int", x, "int", y, "int", w, "int", h, "ptr", t.hdc, "int", x, "int", y + sc, "uint", 0xCC0020)
         DllCall("GdiFlush")
@@ -3724,12 +3724,21 @@ class App {
     static Desvela(*) {
         if (!Tema.velo || this.minimizada || DllCall("IsIconic", "ptr", this.hwnd))
             return
-        Tema.velo := false, Tema.opaco := Tema.opacoBase, Tema.Margen(this.hwnd), this.Refresca()
+        Tema.velo := false, Tema.opaco := Tema.opacoBase, Tema.Margen(this.hwnd)
+        if !this.fFunde
+            this.fFunde := ObjBindMethod(this, "Funde")
+        this.fundido := 1, this.fundT := A_TickCount, this.Refresca(), SetTimer(this.fFunde, -16)
     }
     static DesvelaLuego() {
         if !this.fDesvela
             this.fDesvela := ObjBindMethod(this, "Desvela")
         SetTimer(this.fDesvela, -350)
+    }
+    static fundido := 0, fundT := 0, fFunde := 0
+    static Funde(*) {                                       ; el fondo liso se va de a poco y aparece el material de Windows
+        this.fundido := Max(0, 1 - (A_TickCount - this.fundT) / 220), this.Refresca()
+        if (this.fundido > 0)
+            SetTimer(this.fFunde, -16)
     }
     static AlternaAnim() {
         this.animV := !this.animV
@@ -4537,6 +4546,8 @@ class App {
         this.TomaTexto(e, x, doble)
     }
     static TomaTexto(e, x, doble) {
+        if !(e is Object)
+            return
         if doble
             e.a := 0, e.c := StrLen(e.t)
         else
@@ -4569,6 +4580,8 @@ class App {
         this.scr["pop"] := Max(0, Min(this.lim["pop"].max, y < s ? y : y + 42 > s + q.h ? y + 42 - q.h : s))
     }
     static PopElige(i) {
+        if !(this.pop is Object)                            ; el menú ya se cerró (por ejemplo, con un clic doble rápido)
+            return
         f := this.pop.fn, this.pop := 0, f.Call(i)
     }
     static PintaPop(W, H) {
@@ -4635,9 +4648,11 @@ class App {
             this.Clip(zona*)
         DllCall("gdiplus\GdipSetTextRenderingHint", "ptr", Gfx.g, "int", Gfx.Suavizado())
         Gfx.Limpia(Tema.opaco ? (P.fondo | 0xFF000000) : P.fondo)
+        if (this.fundido > 0 && !Tema.opaco)
+            Gfx.Caja(0, 0, W, H, 0, (Round(this.fundido * 255) << 24) | (P.fondo & 0xFFFFFF))
         vidrio := Tema.material = "HyperGlass" && !Tema.opaco
         if vidrio
-            Gfx.Degrade(0, 0, W, 130, 0, P.oscuro ? 0x20FFFFFF : 0x50FFFFFF, 0x00FFFFFF)
+            Gfx.Degrade(0, 0, W, this.vista = "ajus" ? 43 : 130, 0, P.oscuro ? 0x20FFFFFF : 0x50FFFFFF, 0x00FFFFFF)   ; en Ajustes, solo la barra: si no, al deslizar se veía una franja
 
         ; barra lateral
         ancha := this.lateral && W >= 820, lw := ancha ? 196 : 56
@@ -5792,7 +5807,7 @@ class LenguaEn {
         m["Windows no muestra transparencias: se usa el propio"] := "Windows isn't showing transparency: the app's own glass is used"
         m["Propio: todos los ajustes, quieto al arrastrar"] := "Own: all settings, still while dragging"
         m["Los efectos de transparencia de Windows están apagados: se usa el propio"] := "Windows transparency effects are off: the app's own glass is used"
-        m["El origen del efecto no está en Automático: se usa el propio"] := "The effect source isn't Automatic: the app's own glass is used"
+        m["El origen del efecto es el fondo de pantalla: se usa el propio"] := "The effect source is the wallpaper: the app's own glass is used"
         m["Acrílico en gris liso, sin transparencia"] := "Acrylic in plain gray, no transparency"
         m["Número mal escrito"] := "Badly written number"
         m["Expresión vacía"] := "Empty expression"
